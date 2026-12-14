@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "firebase": "^13.5.0"
+  }
+  ,"scripts":{
+    "start": "node server.js"
+  }
+}

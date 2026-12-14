@@ -1,0 +1,266 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Final PuzzleMaster Build",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"PuzzleMaster",
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Preview glass UI",
+			"type": "shell",
+			"command": "cmd",
+			"args": [
+				"/c",
+				"set PORT=5176&& npm --prefix PuzzleMaster run start"
+			],
+			"isBackground": true,
+			"problemMatcher": [
+				"$tsc-watch"
+			]
+		},
+		{
+			"label": "Run PuzzleMaster dev on 5174",
+			"type": "shell",
+			"command": "cmd",
+			"args": [
+				"/c",
+				"set PORT=5174&& npm --prefix PuzzleMaster run dev"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Deploy PuzzleMaster Firebase Hosting",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"PuzzleMaster",
+				"run",
+				"deploy:hosting"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Deploy Firebase with npx",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"--yes",
+				"firebase-tools",
+				"deploy",
+				"--only",
+				"hosting",
+				"--project",
+				"puzzle-master-b2de2"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Retry Hosting deployment noninteractive",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"--yes",
+				"firebase-tools",
+				"deploy",
+				"--only",
+				"hosting",
+				"--project",
+				"puzzle-master-b2de2",
+				"--non-interactive"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Diagnose Firebase deploy result",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const {spawnSync}=require('node:child_process'); const r=spawnSync('npx',['--yes','firebase-tools','deploy','--only','hosting','--project','puzzle-master-b2de2','--non-interactive'],{encoding:'utf8'}); console.log(r.stdout||''); console.error(r.stderr||''); console.log('DEPLOY_EXIT',r.status); process.exitCode=r.status===0?0:1;"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check Firebase CLI availability",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const {spawnSync}=require('node:child_process'); const r=spawnSync('npx',['--yes','firebase-tools','--version'],{encoding:'utf8'}); console.log('CLI_VERSION',r.stdout||''); console.log('CLI_ERROR',r.error?.message||'none'); console.log('CLI_EXIT',r.status,'SIGNAL',r.signal||'none'); console.error(r.stderr||'');"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Deploy Firebase via npm exec",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"exec",
+				"--yes",
+				"--package=firebase-tools",
+				"--",
+				"firebase",
+				"deploy",
+				"--only",
+				"hosting",
+				"--project",
+				"puzzle-master-b2de2",
+				"--non-interactive"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Install Firebase CLI",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"install",
+				"--global",
+				"firebase-tools"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Deploy PuzzleMaster Hosting",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"PuzzleMaster",
+				"run",
+				"deploy:hosting"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check Firebase Hosting sites",
+			"type": "shell",
+			"command": "firebase",
+			"args": [
+				"hosting:sites:list",
+				"--project",
+				"puzzle-master-b2de2"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Diagnose Hosting site registration",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const {spawnSync}=require('node:child_process'); const r=spawnSync('cmd.exe',['/c','firebase hosting:sites:list --project puzzle-master-b2de2'],{encoding:'utf8'}); console.log('OUTPUT',r.stdout||''); console.error('ERROR',r.stderr||r.error?.message||''); console.log('EXIT',r.status,'SIGNAL',r.signal||'none');"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify Firebase CLI",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const {spawnSync}=require('node:child_process'); const r=spawnSync('cmd.exe',['/c','firebase --version'],{encoding:'utf8'}); console.log('OUTPUT',r.stdout||''); console.error('ERROR',r.stderr||r.error?.message||''); console.log('EXIT',r.status);"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Firebase login browser flow",
+			"type": "shell",
+			"command": "firebase",
+			"args": [
+				"login",
+				"--no-localhost"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Build signup navigation change",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"PuzzleMaster",
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Test game modules after auth change",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"PuzzleMaster",
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Build no-email-verification change",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"PuzzleMaster",
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Test no-email-verification change",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"PuzzleMaster",
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Temporary preview current game changes",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/c",
+				"cd /d D:\\Downloads\\Downloads\\PuzzleMaster_First_Working_Project\\PuzzleMaster && npm run dev"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

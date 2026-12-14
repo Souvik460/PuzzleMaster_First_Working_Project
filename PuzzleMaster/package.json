@@ -1,0 +1,21 @@
+{
+  "name": "puzzlemaster",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "vite build",
+    "test": "node --test src/games/games.test.js",
+    "deploy:hosting": "npm run build && firebase deploy --only hosting",
+    "start": "node server.js --production",
+    "preview": "node server.js --production"
+  },
+  "devDependencies": {
+    "vite": "^6.1.0"
+  },
+  "dependencies": {
+    "firebase": "^13.5.0",
+    "three": "^0.187.0"
+  }
+}
